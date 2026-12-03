@@ -523,6 +523,42 @@
   .btn.sm { height: 30px; padding: 0 10px; font-size: 12.5px; }
   .lib-act .icon-act { margin-left: auto; }
 
+  /* Q1 Fast Start review */
+  .q1 { padding: 20px clamp(16px, 3vw, 28px) 24px; }
+  .q1-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 18px; }
+  @media (max-width: 640px) { .q1-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .q1-stat .n { font-size: 21px; } }
+  .q1-stat { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; background: var(--surface); }
+  .q1-stat.hero { border-color: var(--st-live); box-shadow: inset 3px 0 0 var(--st-live); }
+  .q1-list td.lnk { white-space: nowrap; width: 1%; font-size: 12.5px; }
+  .q1-list tr.muted td:first-child { color: var(--text-2); }
+  .q1-stat[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .q1-stat .n { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .q1-stat .l { font-size: 12.5px; color: var(--text-2); display: flex; align-items: center; gap: 6px; }
+  .q1-stat .l i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .q1-sum { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 18px; }
+  .q1-sum th, .q1-sum td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: center; font-variant-numeric: tabular-nums; }
+  .q1-sum th:first-child, .q1-sum td:first-child { text-align: left; }
+  .q1-sum th { font-size: 11.5px; font-weight: 600; color: var(--text-2); text-transform: uppercase; letter-spacing: .03em; }
+  .q1-sum tbody tr { cursor: pointer; }
+  .q1-sum tbody tr:hover { background: var(--accent-soft); }
+  .q1-sum tfoot td { font-weight: 600; border-bottom: 0; }
+  .q1-sum .yes { color: var(--st-live); } .q1-sum .no { color: var(--st-risk); }
+  .q1-wrap { overflow-x: auto; }
+  .q1-list { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .q1-list td { padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .q1-list td.when { white-space: nowrap; color: var(--text-2); width: 1%; }
+  .q1-list td.pick { white-space: nowrap; width: 1%; text-align: right; }
+  .q1-list tr.lobrow td { font-family: 'Fraunces', Georgia, serif; font-size: 17px; font-weight: 600; padding-top: 16px; border-bottom: 2px solid var(--border); }
+  .q1-list tr.lobrow small { font-family: inherit; font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 8px; }
+  .q1-yn { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .q1-yn button { font: inherit; font-size: 12.5px; font-weight: 600; padding: 4px 12px; border: 0; background: var(--surface); color: var(--text-2); cursor: pointer; }
+  .q1-yn button + button { border-left: 1px solid var(--border); }
+  .q1-yn button.y[aria-pressed="true"] { background: var(--st-live); color: #fff; }
+  .q1-yn button.n[aria-pressed="true"] { background: var(--st-risk); color: #fff; }
+  .q1-yn button:disabled { cursor: default; }
+  .q1-h3 { font-family: 'Fraunces', Georgia, serif; font-size: 20px; margin: 26px 0 4px; }
+  .q1-note { font-size: 13px; color: var(--text-2); margin-bottom: 8px; }
+
   /* Year tabs */
   .year-tabs { display: flex; gap: 4px; margin-bottom: 16px; border-bottom: 1px solid var(--border); overflow-x: auto; }
   .year-tab {
@@ -566,6 +602,7 @@
     </div>
     <div class="actions">
       <div class="view-switch" id="viewSwitch" role="group" aria-label="View">
+        <button type="button" data-view="q1" aria-pressed="false">Q1 Fast Start</button>
         <button type="button" data-view="exec" aria-pressed="true">Exec summary</button>
         <button type="button" data-view="dash" aria-pressed="false">Dashboard</button>
         <button type="button" data-view="cal" aria-pressed="false">Calendar</button>
@@ -648,6 +685,26 @@
     <div class="cc-key" aria-hidden="true"><span><i class="old"></i>Gray: retired when its new campaign launches</span><span><i class="new"></i>Blue: new or current campaign</span><span><i class="box"></i>Green: Campaign in a Box</span></div>
     <div class="lob-row one-line" id="ccLobs" role="group" aria-label="Line of business" style="margin-bottom:14px"></div>
     <div class="cc-scroll"><div class="cc-grid" id="ccGrid"></div></div>
+  </section>
+
+  <!-- Q1 Fast Start -->
+  <section class="card q1" id="q1View" hidden aria-label="Q1 Fast Start">
+    <div class="lib-head">
+      <div>
+        <h2 id="q1Title">Available for Q1 Fast Start</h2>
+        <p id="q1Sub"></p>
+      </div>
+      <div class="lib-tools">
+        <input class="search" id="q1Search" type="search" placeholder="Search campaigns…" aria-label="Search campaigns">
+        <button class="btn" id="q1EditBtn" type="button" aria-pressed="false" title="Show every live campaign with its Yes/No answer so you can change it">Edit answers</button>
+      </div>
+    </div>
+    <div class="q1-stats" id="q1Stats"></div>
+    <div class="lob-row one-line" id="q1Lobs" role="group" aria-label="Line of business"></div>
+    <div class="q1-wrap"><table class="q1-list" id="q1Body"></table></div>
+    <h3 class="q1-h3">Still to come</h3>
+    <p class="q1-note" id="q1UpNote"></p>
+    <div class="q1-wrap"><table class="q1-list" id="q1Up"></table></div>
   </section>
 
   <!-- All content -->
@@ -1084,6 +1141,7 @@
       notes: String(c.notes || ''),
       replaces: arr(c.replaces).filter(x => x !== c.id),
       retire: /^\d{4}-(0[1-9]|1[0-2])$/.test(c.retire || '') ? c.retire : '',
+      q1: c.q1 === 'Yes' || c.q1 === 'No' ? c.q1 : '', // Q1 Fast Start review: Yes, No or not marked
       link: cleanUrl(c.link),
       createdAt: c.createdAt || new Date().toISOString(),
       updatedAt: c.updatedAt || new Date().toISOString()
@@ -1597,6 +1655,7 @@
       replaces: [...form.querySelectorAll('input[name=replaces]:checked')].map(i => i.value),
       retire: form.retire.value,
       createdAt: editingId ? campaigns.find(c => c.id === editingId)?.createdAt : undefined,
+      q1: editingId ? campaigns.find(c => c.id === editingId)?.q1 : '',
       updatedAt: new Date().toISOString()
     });
     if (!prefs.lobs.includes(lob)) { prefs.lobs.push(lob); savePrefs(); }
@@ -2003,6 +2062,87 @@
   $('#libSearch').addEventListener('input', renderLibrary);
   $('#libType').addEventListener('change', renderLibrary);
 
+  // ---------- Q1 Fast Start ----------
+  // Live campaigns marked Yes (available for Q1 Fast Start), an Edit answers mode to mark them, then the campaigns still to come.
+  const Q1_LABEL = { Yes: 'Good to go', No: 'Not good to go', '': 'Not marked yet' };
+  function setQ1(c, v) {
+    if (!canWrite) return;
+    const prev = c.q1 || '', next = prev === v ? '' : v; // clicking the selected answer clears it
+    c.q1 = next; c.updatedAt = new Date().toISOString();
+    renderQ1();
+    putCampaign(c).then(ok => { if (!ok) { c.q1 = prev; renderQ1(); } });
+  }
+  function q1Picker(c) {
+    const b = (v, cls) => el('button', { type: 'button', class: cls, 'aria-pressed': String((c.q1 || '') === v), disabled: !canWrite,
+      title: canWrite ? (c.q1 === v ? 'Click again to clear' : `Mark ${Q1_LABEL[v].toLowerCase()}`) : 'View only',
+      onclick: () => setQ1(c, v) }, v);
+    return el('span', { class: 'q1-yn', role: 'group', 'aria-label': `Q1 Fast Start for ${c.name}` }, b('Yes', 'y'), b('No', 'n'));
+  }
+  function renderQ1() {
+    const retired = retiredIds();
+    const act = campaigns.filter(c => !retired.has(c.id));
+    const live = act.filter(c => c.status === 'Live');
+    const edit = prefs.q1Edit === true && canWrite;
+    const pool = edit ? live : live.filter(c => c.q1 === 'Yes'); // default: only what's available
+    const q = $('#q1Search').value.trim().toLowerCase();
+    const lobs = uniq(pool.map(c => c.lob)).sort((a, b) => a.localeCompare(b));
+    let lob = prefs.q1Lob || ALL_LOBS;
+    if (lob !== ALL_LOBS && !lobs.includes(lob)) lob = ALL_LOBS;
+    const match = c => (lob === ALL_LOBS || c.lob === lob) && (!q || [c.name, c.lob, c.description].join(' ').toLowerCase().includes(q));
+    const yes = live.filter(c => c.q1 === 'Yes');
+    const up = act.filter(c => c.status !== 'Live');
+
+    $('#q1EditBtn').hidden = !canWrite;
+    $('#q1EditBtn').setAttribute('aria-pressed', String(edit));
+    $('#q1EditBtn').textContent = edit ? 'Done editing' : 'Edit answers';
+    $('#q1Title').textContent = edit ? 'Q1 Fast Start answers' : 'Available for Q1 Fast Start';
+
+    const tile = (n, label, hero) => el('div', { class: 'q1-stat' + (hero ? ' hero' : '') }, el('div', { class: 'n' }, n), el('div', { class: 'l' }, label));
+    $('#q1Stats').replaceChildren(
+      tile(yes.length, 'Campaigns available', true),
+      tile(uniq(yes.map(c => c.lob)).length, 'Lines of business'),
+      tile(up.length, 'Still to come'));
+
+    const lobBtn = (v, label, n) => el('button', { type: 'button', class: 'lob-btn', 'aria-pressed': String(v === lob),
+      onclick: () => { prefs.q1Lob = v; savePrefs(); renderQ1(); } }, label, el('span', { class: 'n' }, n));
+    $('#q1Lobs').replaceChildren(lobBtn(ALL_LOBS, 'All LoBs', pool.length), ...lobs.map(l => lobBtn(l, l, pool.filter(c => c.lob === l).length)));
+
+    const shown = pool.filter(match);
+    const where = lob !== ALL_LOBS ? ' in ' + lob : '';
+    $('#q1Sub').textContent = edit
+      ? `${shown.length} live campaign${shown.length === 1 ? '' : 's'}${where}. Click Yes or No to mark each one; click it again to clear.`
+      : `${shown.length} live campaign${shown.length === 1 ? '' : 's'}${where} marked good to go for Q1 Fast Start.`;
+
+    const byLob = new Map();
+    for (const c of shown) { if (!byLob.has(c.lob)) byLob.set(c.lob, []); byLob.get(c.lob).push(c); }
+    const rows = [];
+    for (const l of [...byLob.keys()].sort((a, b) => a.localeCompare(b))) {
+      const items = byLob.get(l).sort((a, b) => edit ? ((a.q1 === 'Yes' ? 0 : a.q1 === 'No' ? 2 : 1) - (b.q1 === 'Yes' ? 0 : b.q1 === 'No' ? 2 : 1)) || a.name.localeCompare(b.name) : a.name.localeCompare(b.name));
+      const y = items.filter(c => c.q1 === 'Yes').length, no = items.filter(c => c.q1 === 'No').length;
+      rows.push(el('tr', { class: 'lobrow' }, el('td', { colspan: 3 }, l,
+        el('small', {}, edit ? `${y} yes · ${no} no · ${items.length - y - no} not marked` : `${items.length} available`))));
+      for (const c of items) rows.push(el('tr', { class: edit && c.q1 !== 'Yes' ? 'muted' : '' },
+        el('td', {}, campaignName(c, 'span')),
+        el('td', { class: 'when' }, c.launch ? 'Launched ' + launchLabel(c.launch) : '—'),
+        edit ? el('td', { class: 'pick' }, q1Picker(c))
+             : el('td', { class: 'lnk' }, c.link ? null : el('span', { class: 'tag' }, 'No link yet'))));
+    }
+    if (!rows.length) rows.push(el('tr', {}, el('td', { class: 'q1-note' },
+      pool.length ? 'No campaigns match. Try another line of business or search.' : (edit ? 'No live campaigns yet.' : 'No campaigns are marked Yes yet. Use Edit answers to mark them.'))));
+    $('#q1Body').replaceChildren(el('tbody', {}, ...rows));
+
+    // Still to come: everything active that isn't live yet, soonest first.
+    const upShown = up.filter(match).sort((a, b) => launchSortKey(a.launch || '9999-12') - launchSortKey(b.launch || '9999-12') || a.name.localeCompare(b.name));
+    $('#q1UpNote').textContent = upShown.length ? `${upShown.length} campaign${upShown.length === 1 ? '' : 's'} planned or in progress${where}, soonest first.` : `Nothing still to come${where}.`;
+    $('#q1Up').replaceChildren(el('tbody', {}, ...upShown.map(c => el('tr', {},
+      el('td', {}, campaignName(c, 'span'), el('span', { class: 'tag', style: 'margin-left:8px' }, c.lob),
+        c.q1 === 'Yes' ? el('span', { class: 'tag', style: 'margin-left:6px;color:var(--st-live)' }, 'Q1 Fast Start') : null),
+      el('td', { class: 'when' }, c.launch ? `Target ${launchLabel(c.launch)}` : 'No date set'),
+      el('td', { class: 'pick' }, el('span', { class: 'tag' + (isOverdue(c) ? ' warn' : '') }, isOverdue(c) ? 'Past target' : c.status))))));
+  }
+  $('#q1EditBtn').addEventListener('click', () => { prefs.q1Edit = !(prefs.q1Edit === true); savePrefs(); renderQ1(); });
+  $('#q1Search').addEventListener('input', renderQ1);
+
   function applyView() {
     const v = prefs.view2;
     $('#execView').hidden = v !== 'exec';
@@ -2010,7 +2150,8 @@
     $('#dashView').hidden = v !== 'dash';
     $('#ccView').hidden = v !== 'cc';
     $('#libView').hidden = v !== 'lib';
-    $('#yearTabs').hidden = v === 'cal' || v === 'lib'; // these views run across years
+    $('#q1View').hidden = v !== 'q1';
+    $('#yearTabs').hidden = v === 'cal' || v === 'lib' || v === 'q1'; // these views run across years
     if (v === 'cal') { calScrolled = false; renderCalendar(); }
     if (v === 'dash' || v === 'exec' || v === 'cc') render(); // the All tab only exists on the Dashboard
     document.querySelectorAll('#viewSwitch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
@@ -2031,6 +2172,7 @@
     renderCalendar();
     renderCampaignCal();
     renderLibrary();
+    renderQ1();
   }
 
   // ---------- Boot ----------
@@ -2050,7 +2192,8 @@
     if (location.hash === '#calendar') prefs.view2 = 'cal';
     if (location.hash === '#campaign-calendar') prefs.view2 = 'cc';
     if (location.hash === '#all-content') prefs.view2 = 'lib';
-    if (!['dash', 'cal', 'cc', 'lib'].includes(prefs.view2)) prefs.view2 = 'exec';
+    if (location.hash === '#q1-fast-start') prefs.view2 = 'q1';
+    if (!['dash', 'cal', 'cc', 'lib', 'q1'].includes(prefs.view2)) prefs.view2 = 'exec';
     applyView();
     applyCollapsed();
     renderLegend();
