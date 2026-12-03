@@ -525,8 +525,15 @@
 
   /* Q1 Fast Start review */
   .q1 { padding: 20px clamp(16px, 3vw, 28px) 24px; }
-  .q1-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 4px 0 18px; }
-  @media (max-width: 640px) { .q1-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .q1-stat .n { font-size: 21px; } }
+  .q1-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 20px; margin: 4px 0 18px; }
+  .q1-stats { display: flex; gap: 10px; }
+  .q1-stats .q1-stat { min-width: 190px; }
+  .q1-views { display: flex; flex-direction: column; gap: 6px; max-width: 100%; }
+  .q1-views-l { font-size: 11.5px; font-weight: 600; color: var(--text-2); text-transform: uppercase; letter-spacing: .03em; }
+  #q1Group { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  #q1Group button { white-space: nowrap; }
+  .q1-list td .tag.lobtag { margin-left: 8px; }
+  @media (max-width: 640px) { .q1-stats, .q1-stats .q1-stat { flex: 1; } .q1-views { width: 100%; } }
   .q1-stat { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; background: var(--surface); }
   .q1-stat.hero { border-color: var(--st-live); box-shadow: inset 3px 0 0 var(--st-live); }
   .q1-list td.lnk { white-space: nowrap; width: 1%; font-size: 12.5px; }
@@ -699,7 +706,13 @@
         <button class="btn" id="q1EditBtn" type="button" aria-pressed="false" title="Show every live campaign with its Yes/No answer so you can change it">Edit answers</button>
       </div>
     </div>
-    <div class="q1-stats" id="q1Stats"></div>
+    <div class="q1-top">
+      <div class="q1-stats" id="q1Stats"></div>
+      <div class="q1-views">
+        <span class="q1-views-l" id="q1GroupLabel">View by</span>
+        <div class="view-switch" id="q1Group" role="group" aria-labelledby="q1GroupLabel"></div>
+      </div>
+    </div>
     <div class="lob-row one-line" id="q1Lobs" role="group" aria-label="Line of business"></div>
     <div class="q1-wrap"><table class="q1-list" id="q1Body"></table></div>
   </section>
@@ -2075,6 +2088,19 @@
       onclick: () => setQ1(c, v) }, v);
     return el('span', { class: 'q1-yn', role: 'group', 'aria-label': `Q1 Fast Start for ${c.name}` }, b('Yes', 'y'), b('No', 'n'));
   }
+  const q1Rank = c => c.q1 === 'Yes' ? 0 : c.q1 === 'No' ? 2 : 1;
+  const NOT_SET = 'Not specified';
+  const lastSort = f => (a, b) => (a === NOT_SET) - (b === NOT_SET) || f(a, b);
+  const byOrder = order => lastSort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99) || a.localeCompare(b));
+  const launchQ = c => { const m = /^(\d{4})-(?:(\d{2})|Q([1-4]))$/.exec(c.launch || ''); return m ? `${m[1]}-Q${m[3] || Math.ceil(+m[2] / 3)}` : NOT_SET; };
+  // Ways to group the Q1 Fast Start list ("View by").
+  const Q1_GROUPS = {
+    lob:     { label: 'Line of business', keys: c => [c.lob], sort: (a, b) => a.localeCompare(b), title: k => k },
+    launch:  { label: 'Launch date', keys: c => [launchQ(c)], sort: lastSort((a, b) => b.localeCompare(a)), title: k => k === NOT_SET ? 'No launch date' : k.replace(/^(\d{4})-(Q\d)$/, 'Launched $2 $1') },
+    type:    { label: 'Type', keys: c => [c.type || 'Campaign'], sort: byOrder(TYPES), title: k => k },
+    segment: { label: 'Segment', keys: c => c.segment.length ? c.segment : [NOT_SET], sort: byOrder(SEGMENTS), title: k => k === NOT_SET ? 'Segment not specified' : k },
+    motion:  { label: 'Motion', keys: c => c.motion.length ? c.motion : [NOT_SET], sort: byOrder(MOTIONS), title: k => k === NOT_SET ? 'Motion not specified' : k },
+  };
   function renderQ1() {
     const retired = retiredIds();
     const act = campaigns.filter(c => !retired.has(c.id));
@@ -2094,9 +2120,13 @@
     $('#q1Title').textContent = edit ? 'Q1 Fast Start answers' : 'Available for Q1 Fast Start';
 
     const tile = (n, label, hero) => el('div', { class: 'q1-stat' + (hero ? ' hero' : '') }, el('div', { class: 'n' }, n), el('div', { class: 'l' }, label));
-    $('#q1Stats').replaceChildren(
-      tile(yes.length, 'Campaigns available', true),
-      tile(uniq(yes.map(c => c.lob)).length, 'Lines of business'));
+    $('#q1Stats').replaceChildren(tile(yes.length, 'Campaigns available', true));
+
+    // View by: how the list is grouped.
+    const group = Q1_GROUPS[prefs.q1Group] ? prefs.q1Group : 'lob';
+    $('#q1Group').replaceChildren(...Object.entries(Q1_GROUPS).map(([k, g]) => el('button', { type: 'button', 'aria-pressed': String(k === group),
+      onclick: () => { prefs.q1Group = k; savePrefs(); renderQ1(); } }, g.label)));
+    const G = Q1_GROUPS[group];
 
     const lobBtn = (v, label, n) => el('button', { type: 'button', class: 'lob-btn', 'aria-pressed': String(v === lob),
       onclick: () => { prefs.q1Lob = v; savePrefs(); renderQ1(); } }, label, el('span', { class: 'n' }, n));
@@ -2108,16 +2138,16 @@
       ? `${shown.length} live campaign${shown.length === 1 ? '' : 's'}${where}. Click Yes or No to mark each one; click it again to clear.`
       : `${shown.length} live campaign${shown.length === 1 ? '' : 's'}${where} marked good to go for Q1 Fast Start.`;
 
-    const byLob = new Map();
-    for (const c of shown) { if (!byLob.has(c.lob)) byLob.set(c.lob, []); byLob.get(c.lob).push(c); }
+    const groups = new Map();
+    for (const c of shown) for (const k of G.keys(c)) { if (!groups.has(k)) groups.set(k, []); groups.get(k).push(c); }
     const rows = [];
-    for (const l of [...byLob.keys()].sort((a, b) => a.localeCompare(b))) {
-      const items = byLob.get(l).sort((a, b) => edit ? ((a.q1 === 'Yes' ? 0 : a.q1 === 'No' ? 2 : 1) - (b.q1 === 'Yes' ? 0 : b.q1 === 'No' ? 2 : 1)) || a.name.localeCompare(b.name) : a.name.localeCompare(b.name));
+    for (const k of [...groups.keys()].sort(G.sort)) {
+      const items = groups.get(k).sort((a, b) => (edit ? q1Rank(a) - q1Rank(b) : 0) || (group === 'lob' ? 0 : a.lob.localeCompare(b.lob)) || a.name.localeCompare(b.name));
       const y = items.filter(c => c.q1 === 'Yes').length, no = items.filter(c => c.q1 === 'No').length;
-      rows.push(el('tr', { class: 'lobrow' }, el('td', { colspan: 3 }, l,
+      rows.push(el('tr', { class: 'lobrow' }, el('td', { colspan: 3 }, G.title(k),
         el('small', {}, edit ? `${y} yes · ${no} no · ${items.length - y - no} not marked` : `${items.length} available`))));
       for (const c of items) rows.push(el('tr', { class: edit && c.q1 !== 'Yes' ? 'muted' : '' },
-        el('td', {}, campaignName(c, 'span')),
+        el('td', {}, campaignName(c, 'span'), group !== 'lob' ? el('span', { class: 'tag lobtag' }, c.lob) : null),
         el('td', { class: 'when' }, c.launch ? 'Launched ' + launchLabel(c.launch) : '—'),
         edit ? el('td', { class: 'pick' }, q1Picker(c))
              : el('td', { class: 'lnk' }, c.link ? null : el('span', { class: 'tag' }, 'No link yet'))));
