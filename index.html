@@ -525,8 +525,8 @@
 
   /* Q1 Fast Start review */
   .q1 { padding: 20px clamp(16px, 3vw, 28px) 24px; }
-  .q1-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 18px; }
-  @media (max-width: 640px) { .q1-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .q1-stat .n { font-size: 21px; } }
+  .q1-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 4px 0 18px; }
+  @media (max-width: 640px) { .q1-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .q1-stat .n { font-size: 21px; } }
   .q1-stat { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; background: var(--surface); }
   .q1-stat.hero { border-color: var(--st-live); box-shadow: inset 3px 0 0 var(--st-live); }
   .q1-list td.lnk { white-space: nowrap; width: 1%; font-size: 12.5px; }
@@ -702,9 +702,6 @@
     <div class="q1-stats" id="q1Stats"></div>
     <div class="lob-row one-line" id="q1Lobs" role="group" aria-label="Line of business"></div>
     <div class="q1-wrap"><table class="q1-list" id="q1Body"></table></div>
-    <h3 class="q1-h3">Still to come</h3>
-    <p class="q1-note" id="q1UpNote"></p>
-    <div class="q1-wrap"><table class="q1-list" id="q1Up"></table></div>
   </section>
 
   <!-- All content -->
@@ -2063,7 +2060,7 @@
   $('#libType').addEventListener('change', renderLibrary);
 
   // ---------- Q1 Fast Start ----------
-  // Live campaigns marked Yes (available for Q1 Fast Start), an Edit answers mode to mark them, then the campaigns still to come.
+  // Live campaigns marked Yes (available for Q1 Fast Start), plus an Edit answers mode to mark them.
   const Q1_LABEL = { Yes: 'Good to go', No: 'Not good to go', '': 'Not marked yet' };
   function setQ1(c, v) {
     if (!canWrite) return;
@@ -2090,7 +2087,6 @@
     if (lob !== ALL_LOBS && !lobs.includes(lob)) lob = ALL_LOBS;
     const match = c => (lob === ALL_LOBS || c.lob === lob) && (!q || [c.name, c.lob, c.description].join(' ').toLowerCase().includes(q));
     const yes = live.filter(c => c.q1 === 'Yes');
-    const up = act.filter(c => c.status !== 'Live');
 
     $('#q1EditBtn').hidden = !canWrite;
     $('#q1EditBtn').setAttribute('aria-pressed', String(edit));
@@ -2100,8 +2096,7 @@
     const tile = (n, label, hero) => el('div', { class: 'q1-stat' + (hero ? ' hero' : '') }, el('div', { class: 'n' }, n), el('div', { class: 'l' }, label));
     $('#q1Stats').replaceChildren(
       tile(yes.length, 'Campaigns available', true),
-      tile(uniq(yes.map(c => c.lob)).length, 'Lines of business'),
-      tile(up.length, 'Still to come'));
+      tile(uniq(yes.map(c => c.lob)).length, 'Lines of business'));
 
     const lobBtn = (v, label, n) => el('button', { type: 'button', class: 'lob-btn', 'aria-pressed': String(v === lob),
       onclick: () => { prefs.q1Lob = v; savePrefs(); renderQ1(); } }, label, el('span', { class: 'n' }, n));
@@ -2131,14 +2126,6 @@
       pool.length ? 'No campaigns match. Try another line of business or search.' : (edit ? 'No live campaigns yet.' : 'No campaigns are marked Yes yet. Use Edit answers to mark them.'))));
     $('#q1Body').replaceChildren(el('tbody', {}, ...rows));
 
-    // Still to come: everything active that isn't live yet, soonest first.
-    const upShown = up.filter(match).sort((a, b) => launchSortKey(a.launch || '9999-12') - launchSortKey(b.launch || '9999-12') || a.name.localeCompare(b.name));
-    $('#q1UpNote').textContent = upShown.length ? `${upShown.length} campaign${upShown.length === 1 ? '' : 's'} planned or in progress${where}, soonest first.` : `Nothing still to come${where}.`;
-    $('#q1Up').replaceChildren(el('tbody', {}, ...upShown.map(c => el('tr', {},
-      el('td', {}, campaignName(c, 'span'), el('span', { class: 'tag', style: 'margin-left:8px' }, c.lob),
-        c.q1 === 'Yes' ? el('span', { class: 'tag', style: 'margin-left:6px;color:var(--st-live)' }, 'Q1 Fast Start') : null),
-      el('td', { class: 'when' }, c.launch ? `Target ${launchLabel(c.launch)}` : 'No date set'),
-      el('td', { class: 'pick' }, el('span', { class: 'tag' + (isOverdue(c) ? ' warn' : '') }, isOverdue(c) ? 'Past target' : c.status))))));
   }
   $('#q1EditBtn').addEventListener('click', () => { prefs.q1Edit = !(prefs.q1Edit === true); savePrefs(); renderQ1(); });
   $('#q1Search').addEventListener('input', renderQ1);
