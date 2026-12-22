@@ -596,6 +596,60 @@
   .help-note a { color: var(--accent); font-weight: 600; user-select: all; }
   .help-note .btn { height: 28px; padding: 0 10px; font-size: 12px; }
   footer.note { margin-top: 20px; font-size: 12px; color: var(--muted); }
+  /* Q1 Fast Start: segment + List/Slides + deck */
+  .q1-ctrls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; justify-content: flex-end; max-width: 100%; }
+  #q1Seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  .q1-segnote { font-size: 12.5px; color: var(--muted); margin: 2px 0 6px; }
+  @media (max-width: 640px) { .q1-ctrls, .q1-ctrls > * { width: 100%; } #q1Seg button { flex: 1; padding: 0 4px; } }
+  .qd { --s-bg: #ffffff; --s-ink: #0e1530; --s-ink2: #4a5470; --s-muted: #7a8297; --s-line: #e3e6ee; --s-accent: #24459e; --s-band: #1b2f6e; --s-soft: #eef2fb; --s-live: #0a8f0a; margin-top: 6px; }
+  .qd-stage { position: relative; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: clamp(10px, 2.5vw, 28px); }
+  .qd-slide { container-type: inline-size; aspect-ratio: 16 / 9; width: 100%; margin: 0 auto; background: var(--s-bg); color: var(--s-ink); border-radius: 6px; box-shadow: 0 2px 6px rgba(14,21,48,.12), 0 12px 32px rgba(14,21,48,.12); overflow: hidden; position: relative; display: flex; flex-direction: column; font-family: 'Inter', sans-serif; }
+  .qd-band { height: 1.1cqw; background: linear-gradient(90deg, var(--s-band), var(--s-accent)); flex: none; }
+  .qd-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 3cqw; padding: 3.4cqw 0 1.8cqw; border-bottom: .15cqw solid var(--s-line); margin: 0 5cqw; }
+  .qd-eyebrow { font-size: 1.25cqw; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--s-accent); }
+  .qd-title { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 3.7cqw; line-height: 1.1; margin-top: .4cqw; }
+  .qd-count { text-align: right; flex: none; }
+  .qd-count b { display: block; font-size: 4.4cqw; line-height: 1; font-weight: 700; color: var(--s-accent); font-variant-numeric: tabular-nums; }
+  .qd-count span { font-size: 1.2cqw; color: var(--s-ink2); }
+  .qd-body { flex: 1; min-height: 0; padding: 2.2cqw 5cqw 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: min-content; gap: 1.3cqw 2.4cqw; align-content: start; }
+  .qd-item { display: flex; gap: 1.2cqw; align-items: flex-start; padding: 1.1cqw 1.4cqw; background: var(--s-soft); border-radius: .8cqw; border-left: .45cqw solid var(--s-accent); min-width: 0; }
+  .qd-item.box { border-left-color: var(--s-live); }
+  .qd-num { font-size: 1.2cqw; font-weight: 700; color: var(--s-accent); min-width: 2.2cqw; padding-top: .15cqw; font-variant-numeric: tabular-nums; }
+  .qd-name { font-size: 1.55cqw; font-weight: 600; line-height: 1.3; color: var(--s-ink); text-decoration: none; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  a.qd-name:hover { color: var(--s-accent); text-decoration: underline; }
+  .qd-meta { font-size: 1.15cqw; color: var(--s-ink2); margin-top: .3cqw; }
+  .qd-foot { flex: none; display: flex; justify-content: space-between; padding: 1.4cqw 5cqw 1.8cqw; font-size: 1.05cqw; color: var(--s-muted); }
+  .qd-slide.cover { background: linear-gradient(135deg, #14245a 0%, #24459e 60%, #3a63c9 100%); color: #fff; }
+  .qd-cv { flex: 1; display: grid; grid-template-columns: 1.05fr 1fr; gap: 4cqw; padding: 6cqw 5.5cqw 2cqw; min-height: 0; }
+  .qd-cv-eyebrow { font-size: 1.35cqw; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #b9c8f2; }
+  .qd-cv-title { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 5.6cqw; line-height: 1.04; margin-top: 1.2cqw; }
+  .qd-cv-sub { font-size: 1.7cqw; color: #dbe3fa; margin-top: 2cqw; max-width: 34ch; line-height: 1.4; }
+  .qd-cv-big { margin-top: 3.4cqw; display: flex; align-items: baseline; gap: 1.2cqw; }
+  .qd-cv-big b { font-size: 7cqw; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .qd-cv-big span { font-size: 1.6cqw; color: #dbe3fa; }
+  .qd-cv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9cqw; align-content: center; }
+  .qd-cv-lob { display: flex; justify-content: space-between; align-items: center; gap: 1cqw; background: rgba(255,255,255,.1); border: .1cqw solid rgba(255,255,255,.18); border-radius: .8cqw; padding: .9cqw 1.3cqw; font-size: 1.35cqw; cursor: pointer; color: #fff; text-align: left; font-family: inherit; }
+  .qd-cv-lob:hover { background: rgba(255,255,255,.18); }
+  .qd-cv-lob b { font-size: 1.6cqw; font-variant-numeric: tabular-nums; }
+  .qd-slide.cover .qd-foot { color: #b9c8f2; }
+  .qd-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
+  .qd-nav { display: flex; align-items: center; gap: 8px; }
+  .qd-btn { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; height: 34px; min-width: 34px; padding: 0 12px; cursor: pointer; font-size: 13.5px; color: var(--text); display: inline-flex; align-items: center; gap: 6px; }
+  .qd-btn:disabled { opacity: .4; cursor: default; }
+  .qd-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .qd-btn:focus-visible, .qd-thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .qd-pos { font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; min-width: 56px; text-align: center; }
+  .qd-hint { font-size: 12px; color: var(--muted); }
+  .qd-strip { display: flex; gap: 8px; overflow-x: auto; padding: 12px 2px 4px; scrollbar-width: thin; }
+  .qd-thumb { flex: none; width: 132px; border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 7px 9px; text-align: left; cursor: pointer; font-size: 12px; color: var(--text-2); line-height: 1.3; }
+  .qd-thumb b { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+  .qd-thumb[aria-current="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); color: var(--text); font-weight: 600; }
+  .qd-stage:fullscreen { background: #05091a; border: 0; border-radius: 0; padding: 0; display: flex; align-items: center; justify-content: center; }
+  .qd-stage:fullscreen .qd-slide { width: min(100vw, calc(100vh * 16 / 9)); border-radius: 0; box-shadow: none; }
+  .qd-stage .qd-fs { display: none; }
+  .qd-stage:fullscreen .qd-fs { display: flex; position: fixed; right: 18px; bottom: 16px; gap: 6px; opacity: .25; transition: opacity .2s; }
+  .qd-stage:fullscreen .qd-fs:hover { opacity: 1; }
+  @media (max-width: 640px) { .qd-hint { display: none; } }
 </style>
 </head>
 <body>
@@ -613,7 +667,7 @@
         <button type="button" data-view="exec" aria-pressed="true">Exec summary</button>
         <button type="button" data-view="dash" aria-pressed="false">Dashboard</button>
         <button type="button" data-view="cal" aria-pressed="false">Calendar</button>
-        <button type="button" data-view="cc" aria-pressed="false">Campaign Calendar</button>
+        <button type="button" data-view="cc" aria-pressed="false">Campaign Calendar (WIP)</button>
         <button type="button" data-view="lib" aria-pressed="false">All content</button>
       </div>
       <div class="menu" id="dataMenu">
@@ -708,13 +762,52 @@
     </div>
     <div class="q1-top">
       <div class="q1-stats" id="q1Stats"></div>
-      <div class="q1-views">
-        <span class="q1-views-l" id="q1GroupLabel">View by</span>
-        <div class="view-switch" id="q1Group" role="group" aria-labelledby="q1GroupLabel"></div>
+      <div class="q1-ctrls">
+        <div class="q1-views">
+          <span class="q1-views-l" id="q1SegLabel">Segment</span>
+          <div class="view-switch" id="q1Seg" role="group" aria-labelledby="q1SegLabel">
+            <button type="button" data-seg="all" aria-pressed="true">All segments</button>
+            <button type="button" data-seg="Corporate" aria-pressed="false">Corporate</button>
+            <button type="button" data-seg="Enterprise" aria-pressed="false">Enterprise</button>
+            <button type="button" data-seg="Unmarked" aria-pressed="false">Unmarked</button>
+          </div>
+        </div>
+        <div class="q1-views" id="q1GroupWrap">
+          <span class="q1-views-l" id="q1GroupLabel">View by</span>
+          <div class="view-switch" id="q1Group" role="group" aria-labelledby="q1GroupLabel"></div>
+        </div>
+        <div class="q1-views">
+          <span class="q1-views-l" id="q1ModeLabel">Show as</span>
+          <div class="view-switch" id="q1Mode" role="group" aria-labelledby="q1ModeLabel">
+            <button type="button" data-mode="list" aria-pressed="true">List</button>
+            <button type="button" data-mode="slides" aria-pressed="false">Slides</button>
+          </div>
+        </div>
       </div>
     </div>
     <div class="lob-row one-line" id="q1Lobs" role="group" aria-label="Line of business"></div>
-    <div class="q1-wrap"><table class="q1-list" id="q1Body"></table></div>
+    <p class="q1-segnote" id="q1SegNote" hidden></p>
+    <div class="q1-wrap" id="q1ListView"><table class="q1-list" id="q1Body"></table></div>
+    <div class="qd" id="q1Slides" hidden>
+      <div class="qd-stage" id="q1Stage">
+        <div id="q1Slide"></div>
+        <div class="qd-fs">
+          <button class="qd-btn" type="button" data-go="-1" aria-label="Previous slide">‹</button>
+          <button class="qd-btn" type="button" data-go="1" aria-label="Next slide">›</button>
+          <button class="qd-btn" type="button" id="q1ExitFs">Exit</button>
+        </div>
+      </div>
+      <div class="qd-bar">
+        <div class="qd-nav">
+          <button class="qd-btn" type="button" id="q1Prev" aria-label="Previous slide">‹ Prev</button>
+          <span class="qd-pos" id="q1Pos" aria-live="polite"></span>
+          <button class="qd-btn" type="button" id="q1Next" aria-label="Next slide">Next ›</button>
+        </div>
+        <span class="qd-hint">Use ← → to move between slides</span>
+        <button class="qd-btn primary" type="button" id="q1Present">▶ Present</button>
+      </div>
+      <div class="qd-strip" id="q1Strip" role="list" aria-label="Slides"></div>
+    </div>
   </section>
 
   <!-- All content -->
@@ -1942,7 +2035,7 @@
     const lobBtn = (v, label) => el('button', { type: 'button', class: 'lob-btn', 'aria-pressed': String(v === lob),
       onclick: () => { prefs.ccLob = v; savePrefs(); renderCampaignCal(); } }, label);
     $('#ccLobs').replaceChildren(lobBtn(ALL_LOBS, 'All LoBs'), ...lobs.map(l => lobBtn(l, l)));
-    $('#ccTitle').textContent = `FY${String(y).slice(2)} ${lob === ALL_LOBS ? '' : lob + ' '}Marketing Campaign Launch Overview`;
+    $('#ccTitle').textContent = `FY${String(y).slice(2)} ${lob === ALL_LOBS ? '' : lob + ' '}Marketing Campaign Launch Overview (WIP)`;
 
     const scope = dated.filter(c => lob === ALL_LOBS || c.lob === lob);
     const byId = new Map(scope.map(c => [c.id, c]));
@@ -2106,13 +2199,22 @@
     const act = campaigns.filter(c => !retired.has(c.id));
     const live = act.filter(c => c.status === 'Live');
     const edit = prefs.q1Edit === true && canWrite;
-    const pool = edit ? live : live.filter(c => c.q1 === 'Yes'); // default: only what's available
+    const seg = Q1_SEGS.includes(prefs.q1Seg) ? prefs.q1Seg : 'all';
+    const inSeg = c => seg === 'all' || (seg === 'Unmarked' ? !c.segment.length : c.segment.includes(seg));
+    const base = edit ? live : live.filter(c => c.q1 === 'Yes'); // default: only what's available
+    const pool = base.filter(inSeg);
+    document.querySelectorAll('#q1Seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.seg === seg)));
+    const unset = base.filter(c => !c.segment.length).length;
+    $('#q1SegNote').hidden = seg === 'all' || (seg !== 'Unmarked' && !unset);
+    $('#q1SegNote').textContent = seg === 'Unmarked'
+      ? 'Showing campaigns with no segment set yet. Once they are marked Corporate or Enterprise, they move to that view.'
+      : `Showing campaigns tagged ${seg}. ${unset} campaign${unset === 1 ? ' has' : 's have'} no segment set yet; see Unmarked.`;
     const q = $('#q1Search').value.trim().toLowerCase();
     const lobs = uniq(pool.map(c => c.lob)).sort((a, b) => a.localeCompare(b));
     let lob = prefs.q1Lob || ALL_LOBS;
     if (lob !== ALL_LOBS && !lobs.includes(lob)) lob = ALL_LOBS;
     const match = c => (lob === ALL_LOBS || c.lob === lob) && (!q || [c.name, c.lob, c.description].join(' ').toLowerCase().includes(q));
-    const yes = live.filter(c => c.q1 === 'Yes');
+    const yes = live.filter(c => c.q1 === 'Yes' && inSeg(c));
 
     $('#q1EditBtn').hidden = !canWrite;
     $('#q1EditBtn').setAttribute('aria-pressed', String(edit));
@@ -2120,7 +2222,7 @@
     $('#q1Title').textContent = edit ? 'Q1 Fast Start answers' : 'Available for Q1 Fast Start';
 
     const tile = (n, label, hero) => el('div', { class: 'q1-stat' + (hero ? ' hero' : '') }, el('div', { class: 'n' }, n), el('div', { class: 'l' }, label));
-    $('#q1Stats').replaceChildren(tile(yes.length, 'Campaigns available', true));
+    $('#q1Stats').replaceChildren(tile(yes.length, seg === 'all' ? 'Campaigns available' : seg === 'Unmarked' ? 'Unmarked campaigns available' : `${seg} campaigns available`, true));
 
     // View by: how the list is grouped.
     const group = Q1_GROUPS[prefs.q1Group] ? prefs.q1Group : 'lob';
@@ -2156,7 +2258,85 @@
       pool.length ? 'No campaigns match. Try another line of business or search.' : (edit ? 'No live campaigns yet.' : 'No campaigns are marked Yes yet. Use Edit answers to mark them.'))));
     $('#q1Body').replaceChildren(el('tbody', {}, ...rows));
 
+    // Show as: List or Slides (slides use the Yes campaigns only, grouped like the list).
+    const mode = prefs.q1Mode === 'slides' && !edit ? 'slides' : 'list';
+    document.querySelectorAll('#q1Mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+    $('#q1Mode').closest('.q1-views').hidden = edit;
+    $('#q1ListView').hidden = mode !== 'list';
+    $('#q1Slides').hidden = mode !== 'slides';
+    const deck = [];
+    if (lob === ALL_LOBS && !q) deck.push({ cover: true, title: 'Overview' });
+    for (const k of [...groups.keys()].sort(G.sort)) {
+      const items = groups.get(k).filter(c => c.q1 === 'Yes').sort((a, b) => a.name.localeCompare(b.name));
+      const pages = Math.ceil(items.length / Q1_PER_SLIDE);
+      for (let p = 0; p < pages; p++) deck.push({ key: k, head: G.title(k), items, start: p * Q1_PER_SLIDE, page: p + 1, pages, title: G.title(k) + (pages > 1 ? ` (${p + 1}/${pages})` : '') });
+    }
+    q1Deck.slides = deck;
+    q1Deck.seg = seg; q1Deck.pool = pool; q1Deck.group = group;
+    const key = [seg, lob, q, group].join('|');
+    if (q1Deck.key !== key) { q1Deck.key = key; q1Deck.cur = 0; }
+    q1Deck.cur = Math.max(0, Math.min(q1Deck.cur, deck.length - 1));
+    if (mode === 'slides') drawQ1Slide();
   }
+
+  const Q1_SEGS = ['Corporate', 'Enterprise', 'Unmarked'];
+  const Q1_PER_SLIDE = 8;
+  const q1Deck = { slides: [], cur: 0, key: '', seg: 'all', pool: [], group: 'lob' };
+  function drawQ1Slide() {
+    const D = q1Deck, sl = D.slides[D.cur], seg = D.seg;
+    const stamp = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    const foot = el('div', { class: 'qd-foot' }, el('span', {}, 'Q1 Fast Start Campaigns · ' + stamp), el('span', {}, `${D.cur + 1} / ${D.slides.length}`));
+    let node;
+    if (!sl) node = el('div', { class: 'qd-slide' }, el('div', { class: 'qd-band' }), el('div', { class: 'qd-body' }, el('p', { class: 'qd-meta' }, 'No campaigns match. Try another line of business or search.')), foot);
+    else if (sl.cover) {
+      const P = D.pool;
+      const lobs = uniq(P.map(c => c.lob)).sort((a, b) => a.localeCompare(b));
+      node = el('div', { class: 'qd-slide cover' },
+        el('div', { class: 'qd-cv' },
+          el('div', {},
+            el('div', { class: 'qd-cv-eyebrow' }, seg === 'all' ? 'Partner marketing' : `Partner marketing · ${seg}`),
+            el('div', { class: 'qd-cv-title' }, 'Q1 Fast Start Campaigns'),
+            el('div', { class: 'qd-cv-sub' }, 'Live campaigns that are good to go for partners this quarter.'),
+            el('div', { class: 'qd-cv-big' }, el('b', {}, String(P.length)), el('span', {}, `${seg === 'all' ? '' : seg === 'Unmarked' ? 'unmarked ' : seg + ' '}campaigns across ${lobs.length} lines of business`))),
+          el('div', { class: 'qd-cv-grid' }, lobs.map(l => el('button', { type: 'button', class: 'qd-cv-lob', title: `Go to ${l}`,
+            onclick: () => { const i = D.slides.findIndex(s => s.items && s.items.some(c => c.lob === l)); D.cur = Math.max(0, i); drawQ1Slide(); } },
+            el('span', {}, l), el('b', {}, String(P.filter(c => c.lob === l).length)))))),
+        foot);
+    } else {
+      node = el('div', { class: 'qd-slide' },
+        el('div', { class: 'qd-band' }),
+        el('div', { class: 'qd-head' },
+          el('div', {}, el('div', { class: 'qd-eyebrow' }, seg === 'all' ? 'Q1 Fast Start' : `Q1 Fast Start · ${seg}`), el('div', { class: 'qd-title' }, sl.head)),
+          el('div', { class: 'qd-count' }, el('b', {}, String(sl.items.length)), el('span', {}, sl.pages > 1 ? `available · part ${sl.page} of ${sl.pages}` : 'available'))),
+        el('div', { class: 'qd-body' }, sl.items.slice(sl.start, sl.start + Q1_PER_SLIDE).map((c, i) => el('div', { class: 'qd-item' + (c.type === 'Campaign in a Box' ? ' box' : '') },
+          el('div', { class: 'qd-num' }, String(sl.start + i + 1).padStart(2, '0')),
+          el('div', { style: 'min-width:0' },
+            c.link ? el('a', { class: 'qd-name', href: c.link, target: '_blank', rel: 'noopener noreferrer', title: c.name }, c.name) : el('div', { class: 'qd-name', title: c.name }, c.name),
+            el('div', { class: 'qd-meta' }, [D.group !== 'lob' ? c.lob : '', c.type, c.launch ? 'Launched ' + launchLabel(c.launch) : '', c.link ? '' : 'Link coming soon'].filter(Boolean).join(' · ')))))),
+        foot);
+    }
+    $('#q1Slide').replaceChildren(node);
+    $('#q1Pos').textContent = D.slides.length ? `${D.cur + 1} / ${D.slides.length}` : '0 / 0';
+    $('#q1Prev').disabled = D.cur <= 0; $('#q1Next').disabled = D.cur >= D.slides.length - 1;
+    $('#q1Strip').replaceChildren(...D.slides.map((s, i) => el('button', { type: 'button', class: 'qd-thumb', role: 'listitem', 'aria-current': String(i === D.cur),
+      onclick: () => { D.cur = i; drawQ1Slide(); } }, el('b', {}, String(i + 1)), s.title)));
+    $('#q1Strip').children[D.cur]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  const q1Go = d => { const n = Math.max(0, Math.min(q1Deck.slides.length - 1, q1Deck.cur + d)); if (n !== q1Deck.cur) { q1Deck.cur = n; drawQ1Slide(); } };
+  $('#q1Prev').addEventListener('click', () => q1Go(-1));
+  $('#q1Next').addEventListener('click', () => q1Go(1));
+  document.querySelectorAll('#q1Stage [data-go]').forEach(b => b.addEventListener('click', () => q1Go(+b.dataset.go)));
+  $('#q1Present').addEventListener('click', () => { const st = $('#q1Stage'); (st.requestFullscreen || st.webkitRequestFullscreen)?.call(st); });
+  $('#q1ExitFs').addEventListener('click', () => document.fullscreenElement && document.exitFullscreen());
+  document.querySelectorAll('#q1Mode button').forEach(b => b.addEventListener('click', () => { prefs.q1Mode = b.dataset.mode; savePrefs(); renderQ1(); }));
+  document.querySelectorAll('#q1Seg button').forEach(b => b.addEventListener('click', () => { prefs.q1Seg = b.dataset.seg; savePrefs(); renderQ1(); }));
+  document.addEventListener('keydown', e => {
+    if ($('#q1View').hidden || $('#q1Slides').hidden || e.target.closest('input, textarea, select, dialog')) return;
+    if (['ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); q1Go(1); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); q1Go(-1); }
+    else if (e.key === 'Home') { q1Deck.cur = 0; drawQ1Slide(); }
+    else if (e.key === 'End') { q1Deck.cur = q1Deck.slides.length - 1; drawQ1Slide(); }
+  });
   $('#q1EditBtn').addEventListener('click', () => { prefs.q1Edit = !(prefs.q1Edit === true); savePrefs(); renderQ1(); });
   $('#q1Search').addEventListener('input', renderQ1);
 
